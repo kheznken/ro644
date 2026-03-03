@@ -1,0 +1,742 @@
+```
+local Players=game:GetService("Players")
+local TweenService=game:GetService("TweenService")
+local UIS=game:GetService("UserInputService")
+local Debris=game:GetService("Debris")
+local RunService=game:GetService("RunService")
+local lp=Players.LocalPlayer
+for _,n in pairs({"RO64_V_Final","RO64_V2","RO64_V3","RO64_V4","RO64_V5"}) do
+local g=lp.PlayerGui:FindFirstChild(n);if g then g:Destroy() end
+end
+pcall(function() RunService:UnbindFromRenderStep("RO64_FP") end)
+local GUI=Instance.new("ScreenGui")
+GUI.Name="RO64_V5";GUI.ResetOnSpawn=false
+GUI.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+GUI.Parent=lp:WaitForChild("PlayerGui")
+local notifStack={}
+local function Notify(msg,col)
+col=col or Color3.fromRGB(0,170,255)
+for _,f in pairs(notifStack) do
+TweenService:Create(f,TweenInfo.new(0.2),{Position=UDim2.new(f.Position.X.Scale,f.Position.X.Offset,f.Position.Y.Scale,f.Position.Y.Offset-48)}):Play()
+end
+local n=Instance.new("Frame",GUI)
+n.Size=UDim2.new(0,250,0,40);n.Position=UDim2.new(1,10,1,-58)
+n.BackgroundColor3=Color3.fromRGB(3,5,16);n.BorderSizePixel=0
+Instance.new("UICorner",n).CornerRadius=UDim.new(0,10)
+local ns=Instance.new("UIStroke",n);ns.Color=col;ns.Thickness=1.4
+local bar=Instance.new("Frame",n)
+bar.Size=UDim2.new(0,3,1,0);bar.BackgroundColor3=col;bar.BorderSizePixel=0
+Instance.new("UICorner",bar).CornerRadius=UDim.new(0,10)
+local lbl=Instance.new("TextLabel",n)
+lbl.Size=UDim2.new(1,-14,1,0);lbl.Position=UDim2.new(0,11,0,0)
+lbl.BackgroundTransparency=1;lbl.TextColor3=Color3.new(1,1,1)
+lbl.Font=Enum.Font.GothamSemibold;lbl.TextSize=12
+lbl.Text="🔔 "..msg;lbl.TextXAlignment=Enum.TextXAlignment.Left
+table.insert(notifStack,n)
+TweenService:Create(n,TweenInfo.new(0.35,Enum.EasingStyle.Back),{Position=UDim2.new(1,-264,1,-58)}):Play()
+task.delay(3,function()
+TweenService:Create(n,TweenInfo.new(0.25),{Position=UDim2.new(1,10,1,-58),BackgroundTransparency=1}):Play()
+task.delay(0.3,function()
+n:Destroy()
+for i,f in pairs(notifStack) do if f==n then table.remove(notifStack,i) break end end
+end)
+end)
+end
+local Shell=Instance.new("Frame",GUI)
+Shell.Size=UDim2.new(0,320,0,560);Shell.Position=UDim2.new(0.5,-160,0.5,-280)
+Shell.BackgroundColor3=Color3.fromRGB(0,50,120);Shell.BorderSizePixel=0
+Instance.new("UICorner",Shell).CornerRadius=UDim.new(0,18)
+local ShellStroke=Instance.new("UIStroke",Shell)
+ShellStroke.Thickness=3;ShellStroke.Color=Color3.fromRGB(0,140,255)
+local Panel=Instance.new("Frame",Shell)
+Panel.Size=UDim2.new(1,-4,1,-4);Panel.Position=UDim2.new(0,2,0,2)
+Panel.BackgroundColor3=Color3.fromRGB(2,4,14);Panel.BorderSizePixel=0
+Panel.ClipsDescendants=true
+Instance.new("UICorner",Panel).CornerRadius=UDim.new(0,16)
+RunService.RenderStepped:Connect(function()
+local v=(math.sin(tick()*2.2)+1)/2
+ShellStroke.Transparency=v*0.55
+ShellStroke.Color=Color3.fromRGB(0,math.floor(100+v*130),255)
+end)
+task.spawn(function()
+while GUI.Parent do
+task.wait(0.45)
+local orb=Instance.new("Frame",Panel)
+orb.Size=UDim2.new(0,math.random(2,5),0,math.random(2,5))
+orb.Position=UDim2.new(math.random(),0,1,0)
+orb.BackgroundColor3=Color3.fromRGB(0,math.random(100,230),255)
+orb.BackgroundTransparency=0.1;orb.BorderSizePixel=0;orb.ZIndex=0
+Instance.new("UICorner",orb).CornerRadius=UDim.new(1,0)
+TweenService:Create(orb,TweenInfo.new(4+math.random()*3),{Position=UDim2.new(orb.Position.X.Scale,0,-0.05,0),BackgroundTransparency=1}):Play()
+Debris:AddItem(orb,7)
+end
+end)
+local drag,ds,sp=false,nil,nil
+Panel.InputBegan:Connect(function(i)
+if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then
+drag=true;ds=i.Position;sp=Shell.Position
+end
+end)
+UIS.InputChanged:Connect(function(i)
+if drag and(i.UserInputType==Enum.UserInputType.MouseMovement or i.UserInputType==Enum.UserInputType.Touch) then
+local d=i.Position-ds
+Shell.Position=UDim2.new(sp.X.Scale,sp.X.Offset+d.X,sp.Y.Scale,sp.Y.Offset+d.Y)
+end
+end)
+UIS.InputEnded:Connect(function(i)
+if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then drag=false end
+end)
+local Header=Instance.new("Frame",Panel)
+Header.Size=UDim2.new(1,0,0,78);Header.BackgroundColor3=Color3.fromRGB(0,15,50);Header.BorderSizePixel=0
+local hg=Instance.new("UIGradient",Header);hg.Rotation=90
+hg.Color=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(0,25,80)),ColorSequenceKeypoint.new(1,Color3.fromRGB(0,4,14))}
+local scan=Instance.new("Frame",Header)
+scan.Size=UDim2.new(1,0,0,1);scan.BackgroundColor3=Color3.fromRGB(0,180,255)
+scan.BackgroundTransparency=0.6;scan.BorderSizePixel=0;scan.Position=UDim2.new(0,0,0,0)
+task.spawn(function()
+while Header.Parent do
+TweenService:Create(scan,TweenInfo.new(2.5,Enum.EasingStyle.Linear),{Position=UDim2.new(0,0,1,0),BackgroundTransparency=1}):Play()
+task.wait(2.5);scan.Position=UDim2.new(0,0,0,0);scan.BackgroundTransparency=0.6;task.wait(0.1)
+end
+end)
+local LogoFrame=Instance.new("Frame",Header)
+LogoFrame.Size=UDim2.new(0,38,0,38);LogoFrame.Position=UDim2.new(0,12,0.5,-19)
+LogoFrame.BackgroundColor3=Color3.fromRGB(0,80,200);LogoFrame.BorderSizePixel=0
+Instance.new("UICorner",LogoFrame).CornerRadius=UDim.new(0,8)
+local lg=Instance.new("UIGradient",LogoFrame)
+lg.Color=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(0,150,255)),ColorSequenceKeypoint.new(1,Color3.fromRGB(0,40,130))}
+lg.Rotation=135
+local LogoLbl=Instance.new("TextLabel",LogoFrame)
+LogoLbl.Size=UDim2.new(1,0,1,0);LogoLbl.BackgroundTransparency=1
+LogoLbl.Text="R64";LogoLbl.Font=Enum.Font.GothamBold;LogoLbl.TextSize=13;LogoLbl.TextColor3=Color3.new(1,1,1)
+local Title=Instance.new("TextLabel",Header)
+Title.Size=UDim2.new(1,-130,0,36);Title.Position=UDim2.new(0,58,0,8)
+Title.BackgroundTransparency=1;Title.Text="RO64"
+Title.Font=Enum.Font.GothamBold;Title.TextSize=24;Title.TextXAlignment=Enum.TextXAlignment.Left
+RunService.RenderStepped:Connect(function()
+local t=tick()
+Title.TextColor3=Color3.fromRGB(math.floor(20+(math.sin(t*1.2)+1)/2*40),math.floor(160+(math.sin(t*1.8)+1)/2*80),255)
+end)
+local TS=Instance.new("UIStroke",Title);TS.Color=Color3.fromRGB(0,50,150);TS.Thickness=1.5
+RunService.RenderStepped:Connect(function() TS.Transparency=(math.sin(tick()*3)+1)/2*0.7 end)
+local Sub=Instance.new("TextLabel",Header)
+Sub.Size=UDim2.new(1,-130,0,16);Sub.Position=UDim2.new(0,58,0,46)
+Sub.BackgroundTransparency=1;Sub.Text="@khezn21 tiktok  |  RightShift = toggle"
+Sub.TextColor3=Color3.fromRGB(35,80,145);Sub.Font=Enum.Font.Gotham;Sub.TextSize=10
+Sub.TextXAlignment=Enum.TextXAlignment.Left
+local function CtrlBtn(t,col,xOff)
+local b=Instance.new("TextButton",Header)
+b.Size=UDim2.new(0,27,0,27);b.Position=UDim2.new(1,xOff,0.5,-13)
+b.BackgroundColor3=Color3.fromRGB(5,8,24);b.Text=t;b.TextColor3=col
+b.Font=Enum.Font.GothamBold;b.TextSize=13;b.ZIndex=10
+Instance.new("UICorner",b).CornerRadius=UDim.new(1,0)
+local s=Instance.new("UIStroke",b);s.Color=col;s.Thickness=1.2
+b.MouseEnter:Connect(function() TweenService:Create(b,TweenInfo.new(0.15),{BackgroundColor3=col}):Play() end)
+b.MouseLeave:Connect(function() TweenService:Create(b,TweenInfo.new(0.15),{BackgroundColor3=Color3.fromRGB(5,8,24)}):Play() end)
+return b
+end
+local MinB=CtrlBtn("-",Color3.fromRGB(0,170,255),-66)
+local ExitB=CtrlBtn("X",Color3.fromRGB(255,50,75),-34)
+local isMin=false
+MinB.MouseButton1Click:Connect(function()
+isMin=not isMin
+TweenService:Create(Shell,TweenInfo.new(0.4,Enum.EasingStyle.Quart),{Size=isMin and UDim2.new(0,320,0,82) or UDim2.new(0,320,0,560)}):Play()
+MinB.Text=isMin and "+" or "-"
+end)
+ExitB.MouseButton1Click:Connect(function()
+Notify("GUI closed",Color3.fromRGB(255,50,75))
+task.delay(0.4,function() GUI:Destroy() end)
+end)
+UIS.InputBegan:Connect(function(i,gp)
+if gp then return end
+if i.KeyCode==Enum.KeyCode.RightShift then Shell.Visible=not Shell.Visible end
+end)
+local Div=Instance.new("Frame",Panel)
+Div.Size=UDim2.new(1,0,0,2);Div.Position=UDim2.new(0,0,0,78)
+Div.BackgroundColor3=Color3.fromRGB(0,100,220);Div.BorderSizePixel=0
+local DG=Instance.new("UIGradient",Div)
+DG.Color=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(0,0,0)),ColorSequenceKeypoint.new(0.25,Color3.fromRGB(0,100,255)),ColorSequenceKeypoint.new(0.75,Color3.fromRGB(0,200,255)),ColorSequenceKeypoint.new(1,Color3.fromRGB(0,0,0))}
+local TabBar=Instance.new("Frame",Panel)
+TabBar.Size=UDim2.new(1,0,0,38);TabBar.Position=UDim2.new(0,0,0,80)
+TabBar.BackgroundColor3=Color3.fromRGB(0,8,28);TabBar.BorderSizePixel=0
+local tbl=Instance.new("UIListLayout",TabBar)
+tbl.FillDirection=Enum.FillDirection.Horizontal
+tbl.HorizontalAlignment=Enum.HorizontalAlignment.Center
+tbl.VerticalAlignment=Enum.VerticalAlignment.Center
+tbl.Padding=UDim.new(0,3)
+local Div2=Instance.new("Frame",Panel)
+Div2.Size=UDim2.new(1,0,0,1);Div2.Position=UDim2.new(0,0,0,118)
+Div2.BackgroundColor3=Color3.fromRGB(0,60,160);Div2.BorderSizePixel=0
+local TabHost=Instance.new("Frame",Panel)
+TabHost.Size=UDim2.new(1,0,1,-120);TabHost.Position=UDim2.new(0,0,0,120)
+TabHost.BackgroundTransparency=1;TabHost.ClipsDescendants=true
+local tabs={};local activeTab=nil
+local function makeScrollPage()
+local sf=Instance.new("ScrollingFrame",TabHost)
+sf.Size=UDim2.new(1,0,1,0);sf.BackgroundTransparency=1
+sf.ScrollBarThickness=4;sf.ScrollBarImageColor3=Color3.fromRGB(0,130,255)
+sf.BorderSizePixel=0;sf.Visible=false
+local ul=Instance.new("UIListLayout",sf)
+ul.Padding=UDim.new(0,8);ul.HorizontalAlignment=Enum.HorizontalAlignment.Center
+local up=Instance.new("UIPadding",sf)
+up.PaddingTop=UDim.new(0,10);up.PaddingBottom=UDim.new(0,10)
+ul:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+sf.CanvasSize=UDim2.new(0,0,0,ul.AbsoluteContentSize.Y+20)
+end)
+return sf
+end
+local function addTab(icon,name)
+local page=makeScrollPage()
+local btn=Instance.new("TextButton",TabBar)
+btn.Size=UDim2.new(0,60,0,28);btn.BackgroundColor3=Color3.fromRGB(0,15,45)
+btn.Text=icon.." "..name;btn.TextColor3=Color3.fromRGB(80,120,200)
+btn.Font=Enum.Font.GothamSemibold;btn.TextSize=10;btn.BorderSizePixel=0
+Instance.new("UICorner",btn).CornerRadius=UDim.new(0,7)
+local bs=Instance.new("UIStroke",btn);bs.Color=Color3.fromRGB(0,50,130);bs.Thickness=1
+local entry={btn=btn,page=page,stroke=bs}
+table.insert(tabs,entry)
+btn.MouseButton1Click:Connect(function()
+if activeTab==entry then return end
+if activeTab then
+activeTab.page.Visible=false
+TweenService:Create(activeTab.btn,TweenInfo.new(0.2),{BackgroundColor3=Color3.fromRGB(0,15,45),TextColor3=Color3.fromRGB(80,120,200)}):Play()
+TweenService:Create(activeTab.stroke,TweenInfo.new(0.2),{Color=Color3.fromRGB(0,50,130)}):Play()
+end
+activeTab=entry;page.Visible=true
+TweenService:Create(btn,TweenInfo.new(0.2),{BackgroundColor3=Color3.fromRGB(0,60,170),TextColor3=Color3.fromRGB(200,230,255)}):Play()
+TweenService:Create(bs,TweenInfo.new(0.2),{Color=Color3.fromRGB(0,180,255)}):Play()
+end)
+return page
+end
+local function SecLabel(page,txt)
+local f=Instance.new("Frame",page)
+f.Size=UDim2.new(0.94,0,0,24);f.BackgroundTransparency=1
+local l1=Instance.new("Frame",f);l1.Size=UDim2.new(0.28,0,0,1);l1.Position=UDim2.new(0,0,0.5,0)
+l1.BackgroundColor3=Color3.fromRGB(0,70,170);l1.BorderSizePixel=0
+local l2=Instance.new("Frame",f);l2.Size=UDim2.new(0.28,0,0,1);l2.Position=UDim2.new(0.72,0,0.5,0)
+l2.BackgroundColor3=Color3.fromRGB(0,70,170);l2.BorderSizePixel=0
+local lb=Instance.new("TextLabel",f)
+lb.Size=UDim2.new(0.44,0,1,0);lb.Position=UDim2.new(0.28,0,0,0)
+lb.BackgroundTransparency=1;lb.Text=txt
+lb.TextColor3=Color3.fromRGB(0,140,255);lb.Font=Enum.Font.GothamBold;lb.TextSize=11
+end
+local function MakeToggle(page,label,cb)
+local row=Instance.new("Frame",page)
+row.Size=UDim2.new(0.94,0,0,46);row.BackgroundColor3=Color3.fromRGB(5,8,24);row.BorderSizePixel=0
+Instance.new("UICorner",row).CornerRadius=UDim.new(0,11)
+local rs=Instance.new("UIStroke",row);rs.Color=Color3.fromRGB(0,55,140);rs.Thickness=1.1
+local lb=Instance.new("TextLabel",row)
+lb.Size=UDim2.new(1,-70,1,0);lb.Position=UDim2.new(0,12,0,0)
+lb.BackgroundTransparency=1;lb.Text=label
+lb.TextColor3=Color3.fromRGB(170,210,255);lb.Font=Enum.Font.GothamSemibold;lb.TextSize=12
+lb.TextXAlignment=Enum.TextXAlignment.Left
+local track=Instance.new("Frame",row)
+track.Size=UDim2.new(0,48,0,26);track.Position=UDim2.new(1,-60,0.5,-13)
+track.BackgroundColor3=Color3.fromRGB(18,18,40);track.BorderSizePixel=0
+Instance.new("UICorner",track).CornerRadius=UDim.new(1,0)
+local knob=Instance.new("Frame",track)
+knob.Size=UDim2.new(0,20,0,20);knob.Position=UDim2.new(0,3,0.5,-10)
+knob.BackgroundColor3=Color3.fromRGB(90,100,125);knob.BorderSizePixel=0
+Instance.new("UICorner",knob).CornerRadius=UDim.new(1,0)
+local state=false
+local btn=Instance.new("TextButton",row)
+btn.Size=UDim2.new(1,0,1,0);btn.BackgroundTransparency=1;btn.Text=""
+local function setVisual(on)
+TweenService:Create(track,TweenInfo.new(0.22,Enum.EasingStyle.Quad),{BackgroundColor3=on and Color3.fromRGB(0,110,255) or Color3.fromRGB(18,18,40)}):Play()
+TweenService:Create(knob,TweenInfo.new(0.22,Enum.EasingStyle.Quad),{Position=on and UDim2.new(0,25,0.5,-10) or UDim2.new(0,3,0.5,-10),BackgroundColor3=on and Color3.fromRGB(255,255,255) or Color3.fromRGB(90,100,125)}):Play()
+TweenService:Create(rs,TweenInfo.new(0.22),{Color=on and Color3.fromRGB(0,160,255) or Color3.fromRGB(0,55,140)}):Play()
+TweenService:Create(lb,TweenInfo.new(0.22),{TextColor3=on and Color3.fromRGB(220,240,255) or Color3.fromRGB(170,210,255)}):Play()
+end
+btn.MouseButton1Click:Connect(function() state=not state;setVisual(state);cb(state) end)
+btn.MouseEnter:Connect(function() TweenService:Create(row,TweenInfo.new(0.15),{BackgroundColor3=Color3.fromRGB(7,12,32)}):Play() end)
+btn.MouseLeave:Connect(function() TweenService:Create(row,TweenInfo.new(0.15),{BackgroundColor3=Color3.fromRGB(5,8,24)}):Play() end)
+return {setVisual=setVisual,getState=function() return state end}
+end
+local function MakeButton(page,label,cb)
+local b=Instance.new("TextButton",page)
+b.Size=UDim2.new(0.94,0,0,42);b.BackgroundColor3=Color3.fromRGB(0,30,85)
+b.Text=label;b.TextColor3=Color3.fromRGB(170,210,255)
+b.Font=Enum.Font.GothamSemibold;b.TextSize=12;b.BorderSizePixel=0
+Instance.new("UICorner",b).CornerRadius=UDim.new(0,11)
+local bs=Instance.new("UIStroke",b);bs.Color=Color3.fromRGB(0,80,200);bs.Thickness=1.2
+local bg=Instance.new("UIGradient",b)
+bg.Color=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(0,45,120)),ColorSequenceKeypoint.new(1,Color3.fromRGB(0,20,60))}
+bg.Rotation=90
+b.MouseEnter:Connect(function()
+TweenService:Create(b,TweenInfo.new(0.15),{BackgroundColor3=Color3.fromRGB(0,60,170)}):Play()
+TweenService:Create(bs,TweenInfo.new(0.15),{Color=Color3.fromRGB(0,180,255)}):Play()
+end)
+b.MouseLeave:Connect(function()
+TweenService:Create(b,TweenInfo.new(0.15),{BackgroundColor3=Color3.fromRGB(0,30,85)}):Play()
+TweenService:Create(bs,TweenInfo.new(0.15),{Color=Color3.fromRGB(0,80,200)}):Play()
+end)
+b.MouseButton1Click:Connect(function()
+TweenService:Create(b,TweenInfo.new(0.07),{BackgroundColor3=Color3.fromRGB(0,100,255)}):Play()
+task.delay(0.14,function() TweenService:Create(b,TweenInfo.new(0.15),{BackgroundColor3=Color3.fromRGB(0,30,85)}):Play() end)
+cb()
+end)
+end
+local stored={}
+local function strip(char,on)
+if on then
+stored[char]={}
+for _,v in pairs(char:GetChildren()) do
+if v:IsA("Clothing") or v:IsA("ShirtGraphic") or v:IsA("Pants") then
+v.Parent=nil;table.insert(stored[char],v)
+end
+end
+else
+if stored[char] then
+for _,v in pairs(stored[char]) do pcall(function() v.Parent=char end) end
+stored[char]=nil
+end
+end
+end
+local function makeBoy(char,on)
+if not char or not char:FindFirstChild("Torso") then return end
+pcall(function() char.J_Final:Destroy() end)
+strip(char,on);if not on then return end
+local m=Instance.new("Model",char);m.Name="J_Final"
+local function p(name,mesh,scale,col,p1,c0)
+local part=Instance.new("Part",m)
+part.Name=name;part.Size=Vector3.new(1,1,1)
+part.BrickColor=col;part.Material=Enum.Material.SmoothPlastic;part.CanCollide=false
+local sm=Instance.new("SpecialMesh",part);sm.MeshType=mesh;sm.Scale=scale
+local w=Instance.new("Weld",m);w.Part0=part;w.Part1=p1;w.C0=c0
+return part
+end
+local sk=char.Head.BrickColor
+p("B1","Sphere",Vector3.new(0.5,0.5,0.5),sk,char.Torso,CFrame.new(0.15,1.25,0.75))
+p("B2","Sphere",Vector3.new(0.5,0.5,0.5),sk,char.Torso,CFrame.new(-0.15,1.25,0.75))
+local b=p("Body","Head",Vector3.new(0.4,1.0,0.4),sk,char.Torso,CFrame.Angles(-math.pi/2,0,0)+Vector3.new(0,1.05,-1.1))
+p("Tip","Sphere",Vector3.new(0.45,0.45,0.45),sk,b,CFrame.new(0,0.5,0))
+end
+local function makeGirl(char,on)
+if not char or not char:FindFirstChild("Torso") then return end
+pcall(function() char.G_Final:Destroy() end)
+strip(char,on);if not on then return end
+local mod=Instance.new("Model",char);mod.Name="G_Final"
+local function p(name,mesh,scale,col,p1,c0)
+local part=Instance.new("Part",mod)
+part.Name=name;part.Size=Vector3.new(1,1,1)
+part.BrickColor=col;part.Material=Enum.Material.SmoothPlastic;part.CanCollide=false
+local mm=Instance.new("SpecialMesh",part);mm.MeshType=mesh;mm.Scale=scale
+local w=Instance.new("Weld",mod);w.Part0=part;w.Part1=p1;w.C0=c0
+return part
+end
+local sk=char.Head.BrickColor
+local brR=p("RightBreast","Sphere",Vector3.new(1.1,1.1,1.1),sk,char.Torso,CFrame.new(0.4,-0.37,0.63))
+local brL=p("LeftBreast","Sphere",Vector3.new(1.1,1.1,1.1),sk,char.Torso,CFrame.new(-0.4,-0.37,0.63))
+p("RDot","Sphere",Vector3.new(0.2,0.2,0.2),sk,brR,CFrame.new(0,0,0.5))
+p("LDot","Sphere",Vector3.new(0.2,0.2,0.2),sk,brL,CFrame.new(0,0,0.5))
+p("RightButt","Sphere",Vector3.new(1.2,1.2,1.2),sk,char.Torso,CFrame.new(0.42,0.82,-0.47))
+p("LeftButt","Sphere",Vector3.new(1.2,1.2,1.2),sk,char.Torso,CFrame.new(-0.42,0.82,-0.47))
+end
+local armNames={"Left Arm","Right Arm","LeftUpperArm","RightUpperArm","LeftLowerArm","RightLowerArm","LeftHand","RightHand"}
+RunService:BindToRenderStep("RO64_FP",201,function()
+local c=lp.Character;if not c then return end
+local cam=workspace.CurrentCamera
+local root=c:FindFirstChild("HumanoidRootPart") or c:FindFirstChild("Torso")
+if not root then return end
+if(cam.CFrame.Position-root.Position).Magnitude<3.5 then
+for _,n in pairs(armNames) do
+local pp=c:FindFirstChild(n)
+if pp and pp:IsA("BasePart") then pp.LocalTransparencyModifier=0 end
+end
+for _,mn in pairs({"J_Final","G_Final"}) do
+local mod=c:FindFirstChild(mn)
+if mod then for _,pp in pairs(mod:GetDescendants()) do
+if pp:IsA("BasePart") then pp.LocalTransparencyModifier=0 end
+end end
+end
+end
+end)
+local animLoops={}
+local function clearAnim(char)
+if animLoops[char] then animLoops[char].stop();animLoops[char]=nil end
+end
+local savedC0={}
+local function saveMotors(char)
+savedC0[char]={}
+for _,pp in pairs(char:GetDescendants()) do
+if pp:IsA("Motor6D") then savedC0[char][pp]=pp.C0 end
+end
+end
+local function restoreMotors(char)
+if not savedC0[char] then return end
+for motor,c0 in pairs(savedC0[char]) do pcall(function() motor.C0=c0 end) end
+savedC0[char]=nil
+end
+local function setMotors(char,hrpCF,joints)
+local hrp=char:FindFirstChild("HumanoidRootPart")
+if hrp then
+for _,v in pairs(hrp:GetChildren()) do
+if v:IsA("Motor6D") and v.Name=="RootJoint" then v.C0=hrpCF end
+end
+end
+local torso=char:FindFirstChild("Torso")
+if torso and joints then
+for _,v in pairs(torso:GetChildren()) do
+if v:IsA("Motor6D") and joints[v.Name] then v.C0=joints[v.Name] end
+end
+end
+end
+local function animBoyDoggy(char)
+clearAnim(char);saveMotors(char)
+local run=true;local t=0
+local c=RunService.Heartbeat:Connect(function(dt)
+if not run then return end;t=t+dt*5
+local th=math.sin(t)
+setMotors(char,CFrame.new(0,0,th*0.14)*CFrame.Angles(math.rad(-38),0,0),
+{["Right Hip"]=CFrame.new(1,-0.9,0)*CFrame.Angles(math.rad(-75+th*10),0,math.rad(-5)),
+["Left Hip"]=CFrame.new(-1,-0.9,0)*CFrame.Angles(math.rad(-75-th*10),0,math.rad(5)),
+["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(-25),0,math.rad(-8)),
+["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(-25),0,math.rad(8)),
+["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(12),0,0)})
+end)
+animLoops[char]={stop=function() run=false;c:Disconnect();restoreMotors(char) end}
+end
+local function animBoyMissionary(char)
+clearAnim(char);saveMotors(char)
+local run=true;local t=0
+local c=RunService.Heartbeat:Connect(function(dt)
+if not run then return end;t=t+dt*4.5
+local th=math.sin(t)
+setMotors(char,CFrame.new(0,th*0.10,0)*CFrame.Angles(math.rad(-88),0,0),
+{["Right Hip"]=CFrame.new(1,-0.5,0)*CFrame.Angles(math.rad(-90+th*9),0,math.rad(18)),
+["Left Hip"]=CFrame.new(-1,-0.5,0)*CFrame.Angles(math.rad(-90-th*9),0,math.rad(-18)),
+["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(-15),0,math.rad(-12)),
+["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(-15),0,math.rad(12)),
+["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(18),0,0)})
+end)
+animLoops[char]={stop=function() run=false;c:Disconnect();restoreMotors(char) end}
+end
+local function animBoyCowgirl(char)
+clearAnim(char);saveMotors(char)
+local run=true;local t=0
+local c=RunService.Heartbeat:Connect(function(dt)
+if not run then return end;t=t+dt*4
+local b=math.sin(t)
+setMotors(char,CFrame.new(0,0,0)*CFrame.Angles(math.rad(-90),0,0),
+{["Right Hip"]=CFrame.new(1,-1,0)*CFrame.Angles(math.rad(-8),0,math.rad(-5)),
+["Left Hip"]=CFrame.new(-1,-1,0)*CFrame.Angles(math.rad(-8),0,math.rad(5)),
+["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(12),0,math.rad(22)),
+["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(12),0,math.rad(-22)),
+["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(18+b*4),0,0)})
+end)
+animLoops[char]={stop=function() run=false;c:Disconnect();restoreMotors(char) end}
+end
+local function animBoyStanding(char)
+clearAnim(char);saveMotors(char)
+local run=true;local t=0
+local c=RunService.Heartbeat:Connect(function(dt)
+if not run then return end;t=t+dt*5
+local th=math.sin(t)
+setMotors(char,CFrame.new(0,0,th*0.13)*CFrame.Angles(math.rad(th*4),0,0),
+{["Right Hip"]=CFrame.new(1,-1,0)*CFrame.Angles(math.rad(-5+th*6),0,math.rad(-5)),
+["Left Hip"]=CFrame.new(-1,-1,0)*CFrame.Angles(math.rad(-5-th*6),0,math.rad(5)),
+["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(35),0,math.rad(5)),
+["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(35),0,math.rad(-5)),
+["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(-8),0,0)})
+end)
+animLoops[char]={stop=function() run=false;c:Disconnect();restoreMotors(char) end}
+end
+local function animGirlDoggy(char)
+clearAnim(char);saveMotors(char)
+local run=true;local t=0
+local c=RunService.Heartbeat:Connect(function(dt)
+if not run then return end;t=t+dt*5
+local th=math.sin(t)
+setMotors(char,CFrame.new(0,0,th*0.07)*CFrame.Angles(math.rad(-38),0,0),
+{["Right Hip"]=CFrame.new(1,-0.9,0)*CFrame.Angles(math.rad(-72+th*5),0,math.rad(-5)),
+["Left Hip"]=CFrame.new(-1,-0.9,0)*CFrame.Angles(math.rad(-72-th*5),0,math.rad(5)),
+["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(-28),0,math.rad(-8)),
+["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(-28),0,math.rad(8)),
+["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(8+th*3),0,0)})
+end)
+animLoops[char]={stop=function() run=false;c:Disconnect();restoreMotors(char) end}
+end
+local function animGirlMissionary(char)
+clearAnim(char);saveMotors(char)
+local run=true;local t=0
+local c=RunService.Heartbeat:Connect(function(dt)
+if not run then return end;t=t+dt*4.5
+local th=math.sin(t)
+setMotors(char,CFrame.new(0,th*0.05,0)*CFrame.Angles(math.rad(-90),0,0),
+{["Right Hip"]=CFrame.new(0.85,-0.4,0)*CFrame.Angles(math.rad(-18+th*5),0,math.rad(42)),
+["Left Hip"]=CFrame.new(-0.85,-0.4,0)*CFrame.Angles(math.rad(-18-th*5),0,math.rad(-42)),
+["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(5),0,math.rad(18)),
+["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(5),0,math.rad(-18)),
+["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(18),0,0)})
+end)
+animLoops[char]={stop=function() run=false;c:Disconnect();restoreMotors(char) end}
+end
+local function animGirlCowgirl(char)
+clearAnim(char);saveMotors(char)
+local run=true;local t=0
+local c=RunService.Heartbeat:Connect(function(dt)
+if not run then return end;t=t+dt*4
+local b=math.sin(t)
+setMotors(char,CFrame.new(0,b*0.24,0)*CFrame.Angles(math.rad(4+b*3),0,0),
+{["Right Hip"]=CFrame.new(0.8,-0.85,0)*CFrame.Angles(math.rad(-88+b*8),0,math.rad(30)),
+["Left Hip"]=CFrame.new(-0.8,-0.85,0)*CFrame.Angles(math.rad(-88-b*8),0,math.rad(-30)),
+["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(14),0,math.rad(8)),
+["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(14),0,math.rad(-8)),
+["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(-10+b*4),0,0)})
+end)
+animLoops[char]={stop=function() run=false;c:Disconnect();restoreMotors(char) end}
+end
+local function animGirlReverseCowgirl(char)
+clearAnim(char);saveMotors(char)
+local run=true;local t=0
+local c=RunService.Heartbeat:Connect(function(dt)
+if not run then return end;t=t+dt*4
+local b=math.sin(t)
+setMotors(char,CFrame.new(0,b*0.24,0)*CFrame.Angles(math.rad(-4+b*3),0,math.pi),
+{["Right Hip"]=CFrame.new(0.8,-0.85,0)*CFrame.Angles(math.rad(-88+b*8),0,math.rad(30)),
+["Left Hip"]=CFrame.new(-0.8,-0.85,0)*CFrame.Angles(math.rad(-88-b*8),0,math.rad(-30)),
+["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(14),0,math.rad(8)),
+["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(14),0,math.rad(-8)),
+["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(-10+b*4),0,0)})
+end)
+animLoops[char]={stop=function() run=false;c:Disconnect();restoreMotors(char) end}
+end
+local function makePuddle(pos)
+local pp=Instance.new("Part",workspace)
+pp.Anchored=true;pp.CanCollide=false;pp.CastShadow=false
+pp.Size=Vector3.new(0.1,0.04,0.1);pp.Position=pos+Vector3.new(0,0.025,0)
+pp.Color=Color3.fromRGB(245,245,245);pp.Transparency=0.15;pp.Material=Enum.Material.Glass
+Instance.new("CylinderMesh",pp)
+TweenService:Create(pp,TweenInfo.new(0.5,Enum.EasingStyle.Back),{Size=Vector3.new(1.6+math.random(),0.04,1.6+math.random())}):Play()
+task.delay(5,function()
+TweenService:Create(pp,TweenInfo.new(2.5,Enum.EasingStyle.Quad),{Transparency=1,Size=Vector3.new(pp.Size.X*1.4,0.01,pp.Size.Z*1.4)}):Play()
+Debris:AddItem(pp,2.6)
+end)
+end
+local function spawnDrop(origin,vel,srcChar)
+local d=Instance.new("Part",workspace)
+d.Name="MilkDrop";d.Size=Vector3.new(0.18,0.18,0.18);d.Shape=Enum.PartType.Ball
+d.Color=Color3.fromRGB(252,252,252);d.Transparency=0.05;d.Material=Enum.Material.Glass
+d.CanCollide=true;d.CastShadow=false;d.Position=origin;d.Velocity=vel
+d.RotVelocity=Vector3.new(math.random(-8,8),math.random(-8,8),math.random(-8,8))
+local sm=Instance.new("SpecialMesh",d);sm.MeshType=Enum.MeshType.Sphere;sm.Scale=Vector3.new(0.85,1.3,0.85)
+local hit_=false
+d.Touched:Connect(function(h)
+if hit_ then return end
+if h:IsDescendantOf(srcChar) then return end
+if h.Name=="MilkDrop" or h.Name=="MilkSplat" then return end
+hit_=true;local pos=d.Position;d:Destroy()
+for i=1,math.random(5,8) do
+local s=Instance.new("Part",workspace);s.Name="MilkSplat"
+s.Size=Vector3.new(0.07,0.07,0.07);s.Shape=Enum.PartType.Ball
+s.Color=Color3.fromRGB(255,255,255);s.Transparency=0.1;s.Material=Enum.Material.Glass
+s.CanCollide=false;s.CastShadow=false;s.Position=pos
+s.Velocity=Vector3.new(math.random(-9,9),math.random(1,9),math.random(-9,9))
+TweenService:Create(s,TweenInfo.new(0.55,Enum.EasingStyle.Quad),{Transparency=1}):Play()
+Debris:AddItem(s,0.6)
+end
+local rp=RaycastParams.new()
+rp.FilterDescendantsInstances={srcChar};rp.FilterType=Enum.RaycastFilterType.Exclude
+local ray=workspace:Raycast(pos+Vector3.new(0,0.5,0),Vector3.new(0,-3,0),rp)
+if ray then makePuddle(ray.Position) end
+end)
+Debris:AddItem(d,7)
+end
+local function spray(char)
+local mod=char:FindFirstChild("J_Final")
+local tipPart=mod and mod:FindFirstChild("Tip")
+local originCF
+if tipPart then originCF=tipPart.CFrame
+elseif char:FindFirstChild("Torso") then originCF=char.Torso.CFrame*CFrame.new(0,0,-1.5)
+else return end
+for i=1,math.random(18,26) do
+task.spawn(function()
+task.wait(math.random()*0.5)
+local fwd=originCF.LookVector
+local vel=fwd*math.random(16,24)+Vector3.new((math.random()-0.5)*10,math.random(4,13),(math.random()-0.5)*10)
+spawnDrop(originCF.Position,vel,char)
+end)
+end
+end
+local milkLoops={}
+local function startMilk(char)
+if milkLoops[char] then return end;milkLoops[char]=true
+task.spawn(function()
+while milkLoops[char] and char and char.Parent do spray(char);task.wait(1.3) end
+end)
+end
+local function stopMilk(char) milkLoops[char]=nil end
+local fuckActive=false
+local fuckConn=nil
+local selectedTarget=nil
+local selectedMode="Doggy"
+local myRole="Boy"
+local boyAnims={["Doggy"]=animBoyDoggy,["Missionary"]=animBoyMissionary,["Cowgirl"]=animBoyCowgirl,["Standing"]=animBoyStanding}
+local girlAnims={["Doggy"]=animGirlDoggy,["Missionary"]=animGirlMissionary,["Cowgirl"]=animGirlCowgirl,["Standing"]=animGirlDoggy,["Rev. Cowgirl"]=animGirlReverseCowgirl}
+local function stopFuck()
+fuckActive=false
+if fuckConn then fuckConn:Disconnect();fuckConn=nil end
+clearAnim(lp.Character)
+if selectedTarget and selectedTarget.Character then clearAnim(selectedTarget.Character) end
+stopMilk(lp.Character)
+Notify("Session stopped")
+end
+local function startFuck()
+if not selectedTarget or not selectedTarget.Character then Notify("No target selected");return end
+local myChar=lp.Character;local tChar=selectedTarget.Character
+if not myChar or not tChar then return end
+fuckActive=true
+if myRole=="Boy" then makeBoy(myChar,true);makeGirl(tChar,true)
+else makeGirl(myChar,true);makeBoy(tChar,true) end
+local myRoot=myChar:FindFirstChild("HumanoidRootPart")
+local tRoot=tChar:FindFirstChild("HumanoidRootPart")
+if myRoot and tRoot then tRoot.CFrame=myRoot.CFrame*CFrame.new(0,0,-1.8) end
+local myAnim=myRole=="Boy" and boyAnims[selectedMode] or girlAnims[selectedMode]
+local tAnim=myRole=="Boy" and girlAnims[selectedMode] or boyAnims[selectedMode]
+if myAnim then myAnim(myChar) end
+if tAnim then tAnim(tChar) end
+fuckConn=RunService.Heartbeat:Connect(function()
+if not fuckActive then return end
+if not myRoot or not tRoot then stopFuck();return end
+tRoot.CFrame=myRoot.CFrame*CFrame.new(0,0,-1.8)
+end)
+Notify("Started: "..selectedMode)
+end
+local pageBody=addTab("👤","Body")
+local pageAnim=addTab("🎬","Anims")
+local pagePair=addTab("🔗","Pair")
+local pageMilk=addTab("🥛","Milk")
+do
+local e=tabs[1];e.page.Visible=true;activeTab=e
+TweenService:Create(e.btn,TweenInfo.new(0.2),{BackgroundColor3=Color3.fromRGB(0,60,170),TextColor3=Color3.fromRGB(200,230,255)}):Play()
+TweenService:Create(e.stroke,TweenInfo.new(0.2),{Color=Color3.fromRGB(0,180,255)}):Play()
+end
+SecLabel(pageBody,"BOY")
+MakeToggle(pageBody,"Boy Me",function(s) makeBoy(lp.Character,s);Notify(s and "Boy ON" or "Boy OFF") end)
+MakeToggle(pageBody,"Boy Others",function(s)
+for _,v in pairs(Players:GetPlayers()) do if v~=lp then makeBoy(v.Character,s) end end
+Notify(s and "Applied" or "Removed")
+end)
+SecLabel(pageBody,"GIRL")
+MakeToggle(pageBody,"Girl Me",function(s) makeGirl(lp.Character,s);Notify(s and "Girl ON" or "Girl OFF") end)
+MakeToggle(pageBody,"Girl Others",function(s)
+for _,v in pairs(Players:GetPlayers()) do if v~=lp then makeGirl(v.Character,s) end end
+Notify(s and "Applied" or "Removed")
+end)
+SecLabel(pageAnim,"BOY ANIMS")
+local boyAnimToggles={}
+for label,fn in pairs(boyAnims) do
+local tog=MakeToggle(pageAnim,label,function(s)
+for l,t in pairs(boyAnimToggles) do if l~=label and t.getState() then t.setVisual(false) end end
+if s then fn(lp.Character);Notify(label) else clearAnim(lp.Character);Notify("Stopped") end
+end)
+boyAnimToggles[label]=tog
+end
+SecLabel(pageAnim,"GIRL ANIMS")
+local girlAnimToggles={}
+for label,fn in pairs(girlAnims) do
+local tog=MakeToggle(pageAnim,label,function(s)
+for l,t in pairs(girlAnimToggles) do if l~=label and t.getState() then t.setVisual(false) end end
+if s then fn(lp.Character);Notify(label) else clearAnim(lp.Character);Notify("Stopped") end
+end)
+girlAnimToggles[label]=tog
+end
+MakeButton(pageAnim,"Stop All Anims",function()
+clearAnim(lp.Character)
+for _,t in pairs(boyAnimToggles) do t.setVisual(false) end
+for _,t in pairs(girlAnimToggles) do t.setVisual(false) end
+Notify("Stopped")
+end)
+SecLabel(pagePair,"MY ROLE")
+do
+local row=Instance.new("Frame",pagePair)
+row.Size=UDim2.new(0.94,0,0,42);row.BackgroundColor3=Color3.fromRGB(5,8,24);row.BorderSizePixel=0
+Instance.new("UICorner",row).CornerRadius=UDim.new(0,11)
+Instance.new("UIStroke",row).Color=Color3.fromRGB(0,55,140)
+local roleLabel=Instance.new("TextLabel",row)
+roleLabel.Size=UDim2.new(0.55,0,1,0);roleLabel.Position=UDim2.new(0,12,0,0)
+roleLabel.BackgroundTransparency=1;roleLabel.Text="Role: Boy"
+roleLabel.TextColor3=Color3.fromRGB(170,210,255);roleLabel.Font=Enum.Font.GothamSemibold;roleLabel.TextSize=12
+roleLabel.TextXAlignment=Enum.TextXAlignment.Left
+local swapBtn=Instance.new("TextButton",row)
+swapBtn.Size=UDim2.new(0,75,0,26);swapBtn.Position=UDim2.new(1,-85,0.5,-13)
+swapBtn.BackgroundColor3=Color3.fromRGB(0,55,155);swapBtn.Text="Swap"
+swapBtn.TextColor3=Color3.new(1,1,1);swapBtn.Font=Enum.Font.GothamSemibold;swapBtn.TextSize=11
+swapBtn.BorderSizePixel=0;Instance.new("UICorner",swapBtn).CornerRadius=UDim.new(0,8)
+swapBtn.MouseButton1Click:Connect(function()
+myRole=myRole=="Boy" and "Girl" or "Boy"
+roleLabel.Text="Role: "..myRole;Notify("Role: "..myRole)
+end)
+end
+SecLabel(pagePair,"SELECT MODE")
+local modeList={"Doggy","Missionary","Cowgirl","Standing","Rev. Cowgirl"}
+local modeBtns={}
+for _,modeName in pairs(modeList) do
+local b=Instance.new("TextButton",pagePair)
+b.Size=UDim2.new(0.94,0,0,36);b.BackgroundColor3=Color3.fromRGB(0,18,55)
+b.Text=modeName;b.TextColor3=Color3.fromRGB(130,180,255)
+b.Font=Enum.Font.GothamSemibold;b.TextSize=12;b.BorderSizePixel=0
+Instance.new("UICorner",b).CornerRadius=UDim.new(0,9)
+local bs=Instance.new("UIStroke",b);bs.Color=Color3.fromRGB(0,55,140);bs.Thickness=1
+b.MouseButton1Click:Connect(function()
+selectedMode=modeName
+for _,mb in pairs(modeBtns) do TweenService:Create(mb,TweenInfo.new(0.15),{BackgroundColor3=Color3.fromRGB(0,18,55)}):Play() end
+TweenService:Create(b,TweenInfo.new(0.15),{BackgroundColor3=Color3.fromRGB(0,65,175)}):Play()
+Notify("Mode: "..modeName)
+end)
+table.insert(modeBtns,b)
+end
+SecLabel(pagePair,"SELECT PLAYER")
+local playerListFrame=Instance.new("Frame",pagePair)
+playerListFrame.Size=UDim2.new(0.94,0,0,10);playerListFrame.BackgroundTransparency=1
+playerListFrame.AutomaticSize=Enum.AutomaticSize.Y
+local pll=Instance.new("UIListLayout",playerListFrame);pll.Padding=UDim.new(0,5)
+local function refreshPlayers()
+for _,c in pairs(playerListFrame:GetChildren()) do
+if not c:IsA("UIListLayout") then c:Destroy() end
+end
+for _,v in pairs(Players:GetPlayers()) do
+if v~=lp then
+local pb=Instance.new("TextButton",playerListFrame)
+pb.Size=UDim2.new(1,0,0,34);pb.BackgroundColor3=Color3.fromRGB(0,15,45)
+pb.Text=v.Name;pb.TextColor3=Color3.fromRGB(150,200,255)
+pb.Font=Enum.Font.GothamSemibold;pb.TextSize=11;pb.BorderSizePixel=0
+Instance.new("UICorner",pb).CornerRadius=UDim.new(0,8)
+local pbs=Instance.new("UIStroke",pb);pbs.Color=Color3.fromRGB(0,50,130);pbs.Thickness=1
+pb.MouseButton1Click:Connect(function()
+selectedTarget=v
+for _,c2 in pairs(playerListFrame:GetChildren()) do
+if c2:IsA("TextButton") then TweenService:Create(c2,TweenInfo.new(0.15),{BackgroundColor3=Color3.fromRGB(0,15,45)}):Play() end
+end
+TweenService:Create(pb,TweenInfo.new(0.15),{BackgroundColor3=Color3.fromRGB(0,75,195)}):Play()
+Notify("Target: "..v.Name)
+end)
+end
+end
+end
+refreshPlayers()
+Players.PlayerAdded:Connect(refreshPlayers)
+Players.PlayerRemoving:Connect(function() task.wait(0.1);refreshPlayers() end)
+MakeButton(pagePair,"Refresh Players",function() refreshPlayers();Notify("Refreshed") end)
+MakeButton(pagePair,"START Session",function() if fuckActive then stopFuck() end;startFuck() end)
+MakeButton(pagePair,"STOP + Finish",function() stopFuck();spray(lp.Character);Notify("Finished!") end)
+SecLabel(pageMilk,"MILK")
+MakeToggle(pageMilk,"Auto Milk Me",function(s)
+if s then startMilk(lp.Character);Notify("Auto milk ON") else stopMilk(lp.Character);Notify("Auto milk OFF") end
+end)
+MakeToggle(pageMilk,"Auto Milk Others",function(s)
+if s then
+for _,v in pairs(Players:GetPlayers()) do if v~=lp then startMilk(v.Character) end end
+Notify("Milking others ON")
+else
+for _,v in pairs(Players:GetPlayers()) do if v~=lp then stopMilk(v.Character) end end
+Notify("Milking others OFF")
+end
+end)
+MakeButton(pageMilk,"Spray Once (me)",function() spray(lp.Character);Notify("Splat!") end)
+MakeButton(pageMilk,"Spray Once (others)",function()
+for _,v in pairs(Players:GetPlayers()) do if v~=lp then spray(v.Character) end end
+Notify("Sprayed everyone!")
+end)
+Notify("RO64 V5 loaded",Color3.fromRGB(0,220,255))
+```
