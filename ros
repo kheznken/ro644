@@ -291,6 +291,10 @@ stored[char]=nil
 end
 end
 end
+local function darkenColor(bc,factor)
+local r,g,b=bc.Color.R,bc.Color.G,bc.Color.B
+return BrickColor.new(Color3.new(r*(1-factor),g*(1-factor),b*(1-factor)))
+end
 local function makeBoy(char,on)
 if not char or not char:FindFirstChild("Torso") then return end
 pcall(function() char.J_Final:Destroy() end)
@@ -305,10 +309,11 @@ local w=Instance.new("Weld",m);w.Part0=part;w.Part1=p1;w.C0=c0
 return part
 end
 local sk=char.Head.BrickColor
+local skD=darkenColor(sk,0.25)
 p("B1","Sphere",Vector3.new(0.5,0.5,0.5),sk,char.Torso,CFrame.new(0.15,1.25,0.75))
 p("B2","Sphere",Vector3.new(0.5,0.5,0.5),sk,char.Torso,CFrame.new(-0.15,1.25,0.75))
 local b=p("Body","Head",Vector3.new(0.4,1.0,0.4),sk,char.Torso,CFrame.Angles(-math.pi/2,0,0)+Vector3.new(0,1.05,-1.1))
-p("Tip","Sphere",Vector3.new(0.45,0.45,0.45),sk,b,CFrame.new(0,0.5,0))
+p("Tip","Sphere",Vector3.new(0.45,0.45,0.45),skD,b,CFrame.new(0,0.5,0))
 end
 local function makeGirl(char,on)
 if not char or not char:FindFirstChild("Torso") then return end
@@ -324,10 +329,11 @@ local w=Instance.new("Weld",mod);w.Part0=part;w.Part1=p1;w.C0=c0
 return part
 end
 local sk=char.Head.BrickColor
+local skD=darkenColor(sk,0.2)
 local brR=p("RightBreast","Sphere",Vector3.new(1.1,1.1,1.1),sk,char.Torso,CFrame.new(0.4,-0.37,0.63))
 local brL=p("LeftBreast","Sphere",Vector3.new(1.1,1.1,1.1),sk,char.Torso,CFrame.new(-0.4,-0.37,0.63))
-p("RDot","Sphere",Vector3.new(0.2,0.2,0.2),sk,brR,CFrame.new(0,0,0.5))
-p("LDot","Sphere",Vector3.new(0.2,0.2,0.2),sk,brL,CFrame.new(0,0,0.5))
+p("RDot","Sphere",Vector3.new(0.2,0.2,0.2),skD,brR,CFrame.new(0,0,0.5))
+p("LDot","Sphere",Vector3.new(0.2,0.2,0.2),skD,brL,CFrame.new(0,0,0.5))
 p("RightButt","Sphere",Vector3.new(1.2,1.2,1.2),sk,char.Torso,CFrame.new(0.42,0.82,-0.47))
 p("LeftButt","Sphere",Vector3.new(1.2,1.2,1.2),sk,char.Torso,CFrame.new(-0.42,0.82,-0.47))
 end
@@ -384,14 +390,14 @@ local function animBoyDoggy(char)
 clearAnim(char);saveMotors(char)
 local run=true;local t=0
 local c=RunService.Heartbeat:Connect(function(dt)
-if not run then return end;t=t+dt*5
+if not run then return end;t=t+dt*4.5
 local th=math.sin(t)
-setMotors(char,CFrame.new(0,0,th*0.14)*CFrame.Angles(math.rad(-38),0,0),
-{["Right Hip"]=CFrame.new(1,-0.9,0)*CFrame.Angles(math.rad(-75+th*10),0,math.rad(-5)),
-["Left Hip"]=CFrame.new(-1,-0.9,0)*CFrame.Angles(math.rad(-75-th*10),0,math.rad(5)),
-["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(-25),0,math.rad(-8)),
-["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(-25),0,math.rad(8)),
-["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(12),0,0)})
+setMotors(char,CFrame.new(0,0,th*0.16)*CFrame.Angles(math.rad(-35),0,0),
+{["Right Hip"]=CFrame.new(1,-1,0)*CFrame.Angles(math.rad(-15+th*14),0,math.rad(-8)),
+["Left Hip"]=CFrame.new(-1,-1,0)*CFrame.Angles(math.rad(-15-th*14),0,math.rad(8)),
+["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(-30),0,math.rad(-15)),
+["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(-30),0,math.rad(15)),
+["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(15),0,0)})
 end)
 animLoops[char]={stop=function() run=false;c:Disconnect();restoreMotors(char) end}
 end
@@ -399,14 +405,14 @@ local function animBoyMissionary(char)
 clearAnim(char);saveMotors(char)
 local run=true;local t=0
 local c=RunService.Heartbeat:Connect(function(dt)
-if not run then return end;t=t+dt*4.5
+if not run then return end;t=t+dt*4
 local th=math.sin(t)
-setMotors(char,CFrame.new(0,th*0.10,0)*CFrame.Angles(math.rad(-88),0,0),
-{["Right Hip"]=CFrame.new(1,-0.5,0)*CFrame.Angles(math.rad(-90+th*9),0,math.rad(18)),
-["Left Hip"]=CFrame.new(-1,-0.5,0)*CFrame.Angles(math.rad(-90-th*9),0,math.rad(-18)),
-["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(-15),0,math.rad(-12)),
-["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(-15),0,math.rad(12)),
-["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(18),0,0)})
+setMotors(char,CFrame.new(0,th*0.12,0)*CFrame.Angles(math.rad(-85),0,0),
+{["Right Hip"]=CFrame.new(1,-0.6,0)*CFrame.Angles(math.rad(-95+th*12),0,math.rad(20)),
+["Left Hip"]=CFrame.new(-1,-0.6,0)*CFrame.Angles(math.rad(-95-th*12),0,math.rad(-20)),
+["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(-20),0,math.rad(-18)),
+["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(-20),0,math.rad(18)),
+["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(20),0,0)})
 end)
 animLoops[char]={stop=function() run=false;c:Disconnect();restoreMotors(char) end}
 end
@@ -417,11 +423,11 @@ local c=RunService.Heartbeat:Connect(function(dt)
 if not run then return end;t=t+dt*4
 local b=math.sin(t)
 setMotors(char,CFrame.new(0,0,0)*CFrame.Angles(math.rad(-90),0,0),
-{["Right Hip"]=CFrame.new(1,-1,0)*CFrame.Angles(math.rad(-8),0,math.rad(-5)),
-["Left Hip"]=CFrame.new(-1,-1,0)*CFrame.Angles(math.rad(-8),0,math.rad(5)),
-["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(12),0,math.rad(22)),
-["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(12),0,math.rad(-22)),
-["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(18+b*4),0,0)})
+{["Right Hip"]=CFrame.new(1,-1,0)*CFrame.Angles(math.rad(-10),0,math.rad(-8)),
+["Left Hip"]=CFrame.new(-1,-1,0)*CFrame.Angles(math.rad(-10),0,math.rad(8)),
+["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(15),0,math.rad(25)),
+["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(15),0,math.rad(-25)),
+["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(22+b*5),0,0)})
 end)
 animLoops[char]={stop=function() run=false;c:Disconnect();restoreMotors(char) end}
 end
@@ -431,12 +437,12 @@ local run=true;local t=0
 local c=RunService.Heartbeat:Connect(function(dt)
 if not run then return end;t=t+dt*5
 local th=math.sin(t)
-setMotors(char,CFrame.new(0,0,th*0.13)*CFrame.Angles(math.rad(th*4),0,0),
-{["Right Hip"]=CFrame.new(1,-1,0)*CFrame.Angles(math.rad(-5+th*6),0,math.rad(-5)),
-["Left Hip"]=CFrame.new(-1,-1,0)*CFrame.Angles(math.rad(-5-th*6),0,math.rad(5)),
-["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(35),0,math.rad(5)),
-["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(35),0,math.rad(-5)),
-["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(-8),0,0)})
+setMotors(char,CFrame.new(0,0,th*0.14)*CFrame.Angles(math.rad(th*5),0,0),
+{["Right Hip"]=CFrame.new(1,-1,0)*CFrame.Angles(math.rad(-8+th*8),0,math.rad(-5)),
+["Left Hip"]=CFrame.new(-1,-1,0)*CFrame.Angles(math.rad(-8-th*8),0,math.rad(5)),
+["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(38),0,math.rad(5)),
+["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(38),0,math.rad(-5)),
+["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(-5),0,0)})
 end)
 animLoops[char]={stop=function() run=false;c:Disconnect();restoreMotors(char) end}
 end
@@ -444,14 +450,14 @@ local function animGirlDoggy(char)
 clearAnim(char);saveMotors(char)
 local run=true;local t=0
 local c=RunService.Heartbeat:Connect(function(dt)
-if not run then return end;t=t+dt*5
+if not run then return end;t=t+dt*4.5
 local th=math.sin(t)
-setMotors(char,CFrame.new(0,0,th*0.07)*CFrame.Angles(math.rad(-38),0,0),
-{["Right Hip"]=CFrame.new(1,-0.9,0)*CFrame.Angles(math.rad(-72+th*5),0,math.rad(-5)),
-["Left Hip"]=CFrame.new(-1,-0.9,0)*CFrame.Angles(math.rad(-72-th*5),0,math.rad(5)),
-["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(-28),0,math.rad(-8)),
-["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(-28),0,math.rad(8)),
-["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(8+th*3),0,0)})
+setMotors(char,CFrame.new(0,0,th*0.08)*CFrame.Angles(math.rad(-35),0,0),
+{["Right Hip"]=CFrame.new(1,-1,0)*CFrame.Angles(math.rad(-15+th*6),0,math.rad(-8)),
+["Left Hip"]=CFrame.new(-1,-1,0)*CFrame.Angles(math.rad(-15-th*6),0,math.rad(8)),
+["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(-32),0,math.rad(-12)),
+["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(-32),0,math.rad(12)),
+["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(10+th*4),0,0)})
 end)
 animLoops[char]={stop=function() run=false;c:Disconnect();restoreMotors(char) end}
 end
@@ -459,14 +465,14 @@ local function animGirlMissionary(char)
 clearAnim(char);saveMotors(char)
 local run=true;local t=0
 local c=RunService.Heartbeat:Connect(function(dt)
-if not run then return end;t=t+dt*4.5
+if not run then return end;t=t+dt*4
 local th=math.sin(t)
-setMotors(char,CFrame.new(0,th*0.05,0)*CFrame.Angles(math.rad(-90),0,0),
-{["Right Hip"]=CFrame.new(0.85,-0.4,0)*CFrame.Angles(math.rad(-18+th*5),0,math.rad(42)),
-["Left Hip"]=CFrame.new(-0.85,-0.4,0)*CFrame.Angles(math.rad(-18-th*5),0,math.rad(-42)),
-["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(5),0,math.rad(18)),
-["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(5),0,math.rad(-18)),
-["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(18),0,0)})
+setMotors(char,CFrame.new(0,th*0.06,0)*CFrame.Angles(math.rad(-90),0,0),
+{["Right Hip"]=CFrame.new(0.9,-0.45,0)*CFrame.Angles(math.rad(-20+th*6),0,math.rad(45)),
+["Left Hip"]=CFrame.new(-0.9,-0.45,0)*CFrame.Angles(math.rad(-20-th*6),0,math.rad(-45)),
+["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(8),0,math.rad(20)),
+["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(8),0,math.rad(-20)),
+["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(20),0,0)})
 end)
 animLoops[char]={stop=function() run=false;c:Disconnect();restoreMotors(char) end}
 end
@@ -476,12 +482,12 @@ local run=true;local t=0
 local c=RunService.Heartbeat:Connect(function(dt)
 if not run then return end;t=t+dt*4
 local b=math.sin(t)
-setMotors(char,CFrame.new(0,b*0.24,0)*CFrame.Angles(math.rad(4+b*3),0,0),
-{["Right Hip"]=CFrame.new(0.8,-0.85,0)*CFrame.Angles(math.rad(-88+b*8),0,math.rad(30)),
-["Left Hip"]=CFrame.new(-0.8,-0.85,0)*CFrame.Angles(math.rad(-88-b*8),0,math.rad(-30)),
-["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(14),0,math.rad(8)),
-["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(14),0,math.rad(-8)),
-["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(-10+b*4),0,0)})
+setMotors(char,CFrame.new(0,b*0.26,0)*CFrame.Angles(math.rad(5+b*4),0,0),
+{["Right Hip"]=CFrame.new(0.8,-0.85,0)*CFrame.Angles(math.rad(-88+b*9),0,math.rad(32)),
+["Left Hip"]=CFrame.new(-0.8,-0.85,0)*CFrame.Angles(math.rad(-88-b*9),0,math.rad(-32)),
+["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(15),0,math.rad(10)),
+["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(15),0,math.rad(-10)),
+["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(-8+b*5),0,0)})
 end)
 animLoops[char]={stop=function() run=false;c:Disconnect();restoreMotors(char) end}
 end
@@ -491,12 +497,12 @@ local run=true;local t=0
 local c=RunService.Heartbeat:Connect(function(dt)
 if not run then return end;t=t+dt*4
 local b=math.sin(t)
-setMotors(char,CFrame.new(0,b*0.24,0)*CFrame.Angles(math.rad(-4+b*3),0,math.pi),
-{["Right Hip"]=CFrame.new(0.8,-0.85,0)*CFrame.Angles(math.rad(-88+b*8),0,math.rad(30)),
-["Left Hip"]=CFrame.new(-0.8,-0.85,0)*CFrame.Angles(math.rad(-88-b*8),0,math.rad(-30)),
-["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(14),0,math.rad(8)),
-["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(14),0,math.rad(-8)),
-["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(-10+b*4),0,0)})
+setMotors(char,CFrame.new(0,b*0.26,0)*CFrame.Angles(math.rad(-5+b*4),0,math.pi),
+{["Right Hip"]=CFrame.new(0.8,-0.85,0)*CFrame.Angles(math.rad(-88+b*9),0,math.rad(32)),
+["Left Hip"]=CFrame.new(-0.8,-0.85,0)*CFrame.Angles(math.rad(-88-b*9),0,math.rad(-32)),
+["Right Shoulder"]=CFrame.new(1,0.5,0)*CFrame.Angles(math.rad(15),0,math.rad(10)),
+["Left Shoulder"]=CFrame.new(-1,0.5,0)*CFrame.Angles(math.rad(15),0,math.rad(-10)),
+["Neck"]=CFrame.new(0,1,0)*CFrame.Angles(math.rad(-8+b*5),0,0)})
 end)
 animLoops[char]={stop=function() run=false;c:Disconnect();restoreMotors(char) end}
 end
@@ -506,31 +512,31 @@ pp.Anchored=true;pp.CanCollide=false;pp.CastShadow=false
 pp.Size=Vector3.new(0.1,0.04,0.1);pp.Position=pos+Vector3.new(0,0.025,0)
 pp.Color=Color3.fromRGB(245,245,245);pp.Transparency=0.15;pp.Material=Enum.Material.Glass
 Instance.new("CylinderMesh",pp)
-TweenService:Create(pp,TweenInfo.new(0.5,Enum.EasingStyle.Back),{Size=Vector3.new(1.6+math.random(),0.04,1.6+math.random())}):Play()
+TweenService:Create(pp,TweenInfo.new(0.5,Enum.EasingStyle.Back),{Size=Vector3.new(1.4+math.random()*0.4,0.04,1.4+math.random()*0.4)}):Play()
 task.delay(5,function()
-TweenService:Create(pp,TweenInfo.new(2.5,Enum.EasingStyle.Quad),{Transparency=1,Size=Vector3.new(pp.Size.X*1.4,0.01,pp.Size.Z*1.4)}):Play()
+TweenService:Create(pp,TweenInfo.new(2.5,Enum.EasingStyle.Quad),{Transparency=1,Size=Vector3.new(pp.Size.X*1.3,0.01,pp.Size.Z*1.3)}):Play()
 Debris:AddItem(pp,2.6)
 end)
 end
 local function spawnDrop(origin,vel,srcChar)
 local d=Instance.new("Part",workspace)
-d.Name="MilkDrop";d.Size=Vector3.new(0.18,0.18,0.18);d.Shape=Enum.PartType.Ball
+d.Name="MilkDrop";d.Size=Vector3.new(0.22,0.22,0.22);d.Shape=Enum.PartType.Ball
 d.Color=Color3.fromRGB(252,252,252);d.Transparency=0.05;d.Material=Enum.Material.Glass
 d.CanCollide=true;d.CastShadow=false;d.Position=origin;d.Velocity=vel
-d.RotVelocity=Vector3.new(math.random(-8,8),math.random(-8,8),math.random(-8,8))
-local sm=Instance.new("SpecialMesh",d);sm.MeshType=Enum.MeshType.Sphere;sm.Scale=Vector3.new(0.85,1.3,0.85)
+d.RotVelocity=Vector3.new(math.random(-6,6),math.random(-6,6),math.random(-6,6))
+local sm=Instance.new("SpecialMesh",d);sm.MeshType=Enum.MeshType.Sphere;sm.Scale=Vector3.new(0.85,1.4,0.85)
 local hit_=false
 d.Touched:Connect(function(h)
 if hit_ then return end
 if h:IsDescendantOf(srcChar) then return end
 if h.Name=="MilkDrop" or h.Name=="MilkSplat" then return end
 hit_=true;local pos=d.Position;d:Destroy()
-for i=1,math.random(5,8) do
+for i=1,math.random(3,5) do
 local s=Instance.new("Part",workspace);s.Name="MilkSplat"
-s.Size=Vector3.new(0.07,0.07,0.07);s.Shape=Enum.PartType.Ball
+s.Size=Vector3.new(0.08,0.08,0.08);s.Shape=Enum.PartType.Ball
 s.Color=Color3.fromRGB(255,255,255);s.Transparency=0.1;s.Material=Enum.Material.Glass
 s.CanCollide=false;s.CastShadow=false;s.Position=pos
-s.Velocity=Vector3.new(math.random(-9,9),math.random(1,9),math.random(-9,9))
+s.Velocity=Vector3.new(math.random(-7,7),math.random(1,7),math.random(-7,7))
 TweenService:Create(s,TweenInfo.new(0.55,Enum.EasingStyle.Quad),{Transparency=1}):Play()
 Debris:AddItem(s,0.6)
 end
@@ -548,11 +554,11 @@ local originCF
 if tipPart then originCF=tipPart.CFrame
 elseif char:FindFirstChild("Torso") then originCF=char.Torso.CFrame*CFrame.new(0,0,-1.5)
 else return end
-for i=1,math.random(18,26) do
+for i=1,3 do
 task.spawn(function()
-task.wait(math.random()*0.5)
+task.wait((i-1)*0.18)
 local fwd=originCF.LookVector
-local vel=fwd*math.random(16,24)+Vector3.new((math.random()-0.5)*10,math.random(4,13),(math.random()-0.5)*10)
+local vel=fwd*math.random(14,20)+Vector3.new((math.random()-0.5)*8,math.random(5,12),(math.random()-0.5)*8)
 spawnDrop(originCF.Position,vel,char)
 end)
 end
@@ -561,7 +567,7 @@ local milkLoops={}
 local function startMilk(char)
 if milkLoops[char] then return end;milkLoops[char]=true
 task.spawn(function()
-while milkLoops[char] and char and char.Parent do spray(char);task.wait(1.3) end
+while milkLoops[char] and char and char.Parent do spray(char);task.wait(1.5) end
 end)
 end
 local function stopMilk(char) milkLoops[char]=nil end
