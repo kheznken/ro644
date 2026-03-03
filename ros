@@ -738,4 +738,3 @@ for _,v in pairs(Players:GetPlayers()) do if v~=lp then spray(v.Character) end e
 Notify("Sprayed everyone!")
 end)
 Notify("RO64 V5 loaded",Color3.fromRGB(0,220,255))
-```
